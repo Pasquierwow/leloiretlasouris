@@ -1,0 +1,110 @@
+/* Le Loir et la Souris : feuille de style du site.
+   Les noms des variables sont ceux de la charte Figma (collections Couleurs, Site, Typographie).
+   Pour changer une couleur ou une taille : la changer dans Figma, puis ici, au même nom.
+   Les tailles sont en rem (1rem = 16 px) : elles grandissent si la personne agrandit le texte de son navigateur. */
+
+@font-face{font-family:"Fredoka";font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  color-scheme:light;
+  /* Couleurs */
+  --marque-peche:#ffc58f;--marque-encre:#2d2836;--marque-corail-fonce:#b23c17;--marque-brun:#4a3527;
+  --mascotte-creme:#fffaf3;--fond-blanc:#ffffff;--fond-lait:#fff7ee;--fond-peche-clair:#ffe4cb;--texte-secondaire:#5f5a69;
+  /* Typographie */
+  --police-titres:"Fredoka",system-ui,sans-serif;--police-texte:"Atkinson Hyperlegible",system-ui,sans-serif;
+  /* Site : mode Téléphone (38 px = 2.375rem, etc.) */
+  --site-taille-titre-1:2.375rem;--site-taille-titre-2:1.75rem;--site-taille-texte:1.1875rem;--site-taille-surtitre:1.125rem;
+  --site-taille-etiquette:1.0625rem;--site-taille-prix-ligne:1.25rem;--site-taille-prix:1.875rem;--site-taille-numero:1.875rem;
+  --site-taille-petit:1.0625rem;--site-taille-bouton:1.25rem;
+  --marge:1.25rem;--cible:2.75rem;
+}
+/* Site : mode Ordinateur */
+@media (min-width:56.25em){:root{
+  --site-taille-titre-1:4rem;--site-taille-titre-2:2.5rem;--site-taille-texte:1.3125rem;--site-taille-surtitre:1.375rem;
+  --site-taille-etiquette:1.1875rem;--site-taille-prix-ligne:1.375rem;--site-taille-prix:2.375rem;--site-taille-numero:2.125rem;
+  --site-taille-petit:1.1875rem;--marge:7.5rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:6rem}
+body{margin:0;background:var(--fond-blanc);color:var(--marque-encre);font:400 var(--site-taille-texte)/1.4 var(--police-texte);overflow-x:clip}
+h1,h2{font-family:var(--police-titres);font-weight:700;line-height:1.12;margin:0}
+h1{font-size:var(--site-taille-titre-1)}
+h2{font-size:var(--site-taille-titre-2)}
+p{margin:0;max-width:70ch}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--marque-corail-fonce);outline-offset:3px;border-radius:8px}
+.bande{padding:2.25rem var(--marge)}
+.bande>*+*,.pile>*+*{margin-top:1rem}
+.dedans{max-width:77.5rem;margin-inline:auto}
+@media (min-width:56.25em){.bande{padding:4.5rem var(--marge)}.bande>*+*,.pile>*+*{margin-top:1.5rem}}
+
+/* Boutons : composant Bouton */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.5rem;padding:.875rem 1.75rem;border-radius:999px;
+  font:600 var(--site-taille-bouton)/1.12 var(--police-titres);text-decoration:none;border:2px solid var(--marque-encre);text-align:center}
+.principal{background:var(--marque-encre);color:var(--mascotte-creme)}
+.principal:hover{background:var(--marque-brun);border-color:var(--marque-brun)}
+.secondaire{background:var(--fond-blanc);color:var(--marque-encre)}
+.secondaire:hover{background:var(--fond-peche-clair)}
+.bouton:active{transform:translateY(1px)}
+/* Liens simples : au moins 44 px de haut pour le doigt */
+.lien{display:inline-flex;align-items:center;min-height:var(--cible)}
+
+/* En-tête : composant Site / En-tête */
+.entete{position:sticky;top:0;z-index:2;background:var(--fond-blanc);display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem var(--marge)}
+.entete .marque{display:flex;align-items:center;min-height:var(--cible)}
+.entete .logo{width:min(13.5rem,calc(100vw - 9.5rem))}
+.entete .num{display:none;font:700 1.625rem/1 var(--police-titres);text-decoration:none}
+.entete .droite{display:flex;align-items:center;gap:1.25rem}
+@media (max-width:24em){.entete .bouton{padding-inline:1.125rem}}
+@media (min-width:56.25em){.entete .logo{width:18.75rem}.entete .num{display:inline-flex}}
+
+/* Accueil */
+.accueil{background:var(--marque-peche);display:grid;gap:1.5rem;align-items:center}
+.surtitre{font:600 var(--site-taille-surtitre)/1.12 var(--police-titres)}
+.boutons{display:grid;gap:.75rem}
+.accueil .loir{width:min(13.75rem,55vw);justify-self:center}
+@media (min-width:56.25em){.accueil{grid-template-columns:minmax(0,1fr) 20rem;gap:2.5rem}.boutons{display:flex;flex-wrap:wrap;gap:1rem}.accueil .loir{width:20rem}}
+
+/* Services */
+.services ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.75rem}
+.services li{display:flex;align-items:flex-start;gap:1rem;background:var(--fond-lait);border-radius:1.25rem;padding:.875rem 1rem}
+.services li img{width:2.75rem;flex:none}
+.services h3{font-family:var(--police-titres);font-weight:600;font-size:var(--site-taille-prix-ligne);line-height:1.15;margin:0 0 .375rem}
+.services li p{margin:0}
+.duree{margin-top:1rem}
+@media (min-width:56.25em){.services ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}.services li{flex-direction:column;padding:1.5rem 1.375rem}.services li img{width:3.25rem}}
+
+/* Qui et prix */
+.deux{background:var(--fond-lait)}
+.deux .dedans{display:grid;gap:2.5rem}
+.qui{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.qui p{flex:1 1 14rem}
+.photo{width:8.75rem;height:8.75rem;border-radius:50%;background:var(--fond-peche-clair);flex:none;display:grid;place-items:center;font-size:var(--site-taille-petit);color:var(--texte-secondaire);text-align:center}
+.carte{background:var(--fond-blanc);border:3px solid var(--marque-encre);border-radius:1.75rem;padding:1.25rem 1.375rem;margin-top:1.25rem}
+.carte>*+*{margin-top:.375rem}
+.etiquette{font:600 var(--site-taille-etiquette)/1.12 var(--police-titres);color:var(--marque-corail-fonce)}
+.ligne{font:600 var(--site-taille-prix-ligne)/1.12 var(--police-titres)}
+.prix{font:700 var(--site-taille-prix)/1.12 var(--police-titres);color:var(--marque-corail-fonce)}
+@media (min-width:56.25em){.deux .dedans{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}}
+
+/* Pied de page : composant Site / Pied de page */
+.pied{background:var(--marque-encre);color:var(--mascotte-creme);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:2.5rem var(--marge)}
+.pied :focus-visible{outline-color:var(--marque-peche)}
+.pied .logo{width:min(15rem,70vw)}
+.pied .num{font:700 var(--site-taille-numero)/1.1 var(--police-titres);text-decoration:none}
+.pied .petit{font-size:var(--site-taille-petit)}
+@media (max-width:56.24em){.pied{flex-direction:column;align-items:flex-start}}
+
+/* Pages de texte (mentions légales, page introuvable) */
+.texte{max-width:47.5rem;margin-inline:auto}
+.texte h2{margin-top:2.25rem}
+.texte h2+p{margin-top:.5rem}
+.texte p+p{margin-top:.375rem}
+.date{font-size:var(--site-taille-petit);color:var(--texte-secondaire);margin-top:.5rem}
+.retour{margin-top:2.25rem}
