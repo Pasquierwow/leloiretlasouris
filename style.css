@@ -98,6 +98,10 @@ a{color:inherit}
 .prix{font:700 var(--site-taille-prix)/1.12 var(--police-titres);color:var(--marque-corail-fonce)}
 @media (min-width:56.25em){.deux .dedans{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}}
 
+/* Carte de la zone (Figma : « Site, carte de la zone », versions ordinateur et téléphone) */
+.plan{display:block;max-width:62.5rem}
+.plan img{width:100%;border-radius:1.75rem;background:var(--fond-lait)}
+
 /* Pied de page : composant Site / Pied de page */
 .pied{background:var(--marque-encre);color:var(--mascotte-creme);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:2.5rem var(--marge)}
 .pied :focus-visible{outline-color:var(--marque-peche)}
