@@ -35,7 +35,7 @@ body{margin:0;background:var(--fond-blanc);color:var(--marque-encre);font:400 va
 h1,h2{font-family:var(--police-titres);font-weight:700;line-height:1.12;margin:0}
 h1{font-size:var(--site-taille-titre-1)}
 h2{font-size:var(--site-taille-titre-2)}
-p{margin:0;max-width:70ch}
+p{margin:0;max-width:48ch}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:4px solid var(--marque-corail-fonce);outline-offset:3px;border-radius:8px}
@@ -91,7 +91,7 @@ a{color:inherit}
 .raisons li::before{content:"–";position:absolute;left:0}
 .photo{width:8.75rem;height:8.75rem;border-radius:50%;background:var(--fond-peche-clair);flex:none;display:grid;place-items:center;font-size:var(--site-taille-petit);color:var(--texte-secondaire);text-align:center}
 .photo img{width:78%;height:auto}
-.carte{background:var(--fond-blanc);border:3px solid var(--marque-encre);border-radius:1.75rem;padding:1.25rem 1.375rem;margin-top:1.25rem}
+.carte{background:var(--fond-blanc);border:3px solid var(--marque-encre);border-radius:2rem;padding:1.25rem 1.375rem;margin-top:1.25rem}
 .carte>*+*{margin-top:.375rem}
 .etiquette{font:600 var(--site-taille-etiquette)/1.12 var(--police-titres);color:var(--marque-corail-fonce)}
 .ligne{font:600 var(--site-taille-prix-ligne)/1.12 var(--police-titres)}
@@ -99,6 +99,9 @@ a{color:inherit}
 /* Séparer dans un bloc : l’explication sur fond pêche clair, sans trait (Figma : planche 12) */
 .carte-prix{overflow:hidden;padding-bottom:0}
 .carte .detail{margin:1.125rem -1.375rem 0;padding:1rem 1.375rem 1.25rem;max-width:none;background:var(--fond-peche-clair);font-size:var(--site-taille-petit)}
+.detail p{max-width:none}
+.detail>*+*{margin-top:.625rem}
+@media (min-width:56.25em){.carte{padding:1.5rem 1.75rem}.carte-prix{padding-bottom:0}.carte .detail{margin-inline:-1.75rem;padding:1.25rem 1.75rem 1.5rem}}
 @media (min-width:56.25em){.deux .dedans{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}}
 
 /* Café de rencontre offert (Figma : variables site/accueil-cafe, site/cafe-titre, site/cafe-texte) */
