@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="da642511-bf48-4341-bba2-fed695670d5a" data-domains="leloiretlasouris.fr" data-do-not-track="true"></script>
 </head>
 <body>
 
@@ -48,12 +49,14 @@
     <p>Je suis employé directement par chaque personne que j’aide, et payé en chèque emploi service universel (Cesu). Je n’ai pas d’entreprise.</p>
 
     <h2>Qui héberge ce site</h2>
-    <p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
-    <p>Téléphone&nbsp;: 1007 depuis la France.</p>
+    <p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site&nbsp;: <a class="lien" href="https://pages.github.com">pages.github.com</a>.</p>
+    <p>Le nom de domaine est enregistré chez OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
 
     <h2>Vos données</h2>
     <p>Ce site ne vous demande aucune information, et ne dépose aucun cookie. Les polices sont hébergées avec le site.</p>
-    
+    <p>Pour savoir combien de personnes passent sur le site et d’où elles arrivent (Facebook, Google…), je compte les visites avec Umami. Il ne dépose pas de cookie, ne garde pas votre adresse IP et ne vous suit pas sur d’autres sites. Les chiffres sont stockés en Europe et ne servent qu’à moi.</p>
+    <p><a class="lien" href="#" id="compter">Ne plus compter mes visites</a> <span id="compter-etat" role="status"></span></p>
+
     <h2>Les dessins et les textes</h2>
     <p>Le logo, le loir et les textes de ce site sont à Lilian Peltier. Merci de demander avant de les réutiliser.</p>
 
@@ -68,5 +71,24 @@
   <a class="petit lien" href="mentions-legales.html">Mentions légales</a>
 </footer>
 
+<script>
+(function () {
+  var lien = document.getElementById('compter'), etat = document.getElementById('compter-etat');
+  if (!lien) return;
+  function retire() { try { return localStorage.getItem('umami.disabled') === '1'; } catch (e) { return false; } }
+  function maj(message) {
+    lien.textContent = retire() ? 'Recompter mes visites' : 'Ne plus compter mes visites';
+    etat.textContent = message || '';
+  }
+  lien.addEventListener('click', function (e) {
+    e.preventDefault();
+    try {
+      if (retire()) { localStorage.removeItem('umami.disabled'); maj('C’est noté, vos visites sont de nouveau comptées.'); }
+      else { localStorage.setItem('umami.disabled', '1'); maj('C’est noté, vos visites ne sont plus comptées sur cet appareil.'); }
+    } catch (err) { maj('Votre navigateur bloque ce réglage.'); }
+  });
+  maj();
+})();
+</script>
 </body>
 </html>
