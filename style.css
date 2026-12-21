@@ -83,8 +83,12 @@ a{color:inherit}
 /* Qui et prix */
 .deux{background:var(--fond-lait)}
 .deux .dedans{display:grid;gap:2.5rem}
-.qui{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:1.25rem}
-.qui p{flex:1 1 14rem}
+.qui{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;margin-top:1.25rem}
+.raisons{list-style:none;padding:0;margin:0}
+.qui-texte>*+*{margin-top:.625rem}
+.raisons li{position:relative;padding-left:1.1em}
+.raisons li+li{margin-top:.625rem}
+.raisons li::before{content:"–";position:absolute;left:0}
 .photo{width:8.75rem;height:8.75rem;border-radius:50%;background:var(--fond-peche-clair);flex:none;display:grid;place-items:center;font-size:var(--site-taille-petit);color:var(--texte-secondaire);text-align:center}
 .photo img{width:78%;height:auto}
 .carte{background:var(--fond-blanc);border:3px solid var(--marque-encre);border-radius:1.75rem;padding:1.25rem 1.375rem;margin-top:1.25rem}
