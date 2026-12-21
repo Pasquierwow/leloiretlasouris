@@ -18,14 +18,14 @@
   --police-titres:"Fredoka",system-ui,sans-serif;--police-texte:"Atkinson Hyperlegible",system-ui,sans-serif;
   /* Site : mode Téléphone (38 px = 2.375rem, etc.) */
   --site-taille-titre-1:2.375rem;--site-taille-titre-2:1.75rem;--site-taille-texte:1.1875rem;--site-taille-surtitre:1.125rem;
-  --site-taille-etiquette:1.0625rem;--site-taille-prix-ligne:1.25rem;--site-taille-prix:1.875rem;--site-taille-numero:1.875rem;
+  --site-taille-etiquette:1.0625rem;--site-taille-prix-ligne:1.25rem;--site-taille-prix:3rem;--site-taille-numero:1.875rem;
   --site-taille-petit:1.0625rem;--site-taille-bouton:1.25rem;
   --marge:1.25rem;--cible:2.75rem;
 }
 /* Site : mode Ordinateur */
 @media (min-width:56.25em){:root{
   --site-taille-titre-1:4rem;--site-taille-titre-2:2.5rem;--site-taille-texte:1.3125rem;--site-taille-surtitre:1.375rem;
-  --site-taille-etiquette:1.1875rem;--site-taille-prix-ligne:1.375rem;--site-taille-prix:2.375rem;--site-taille-numero:2.125rem;
+  --site-taille-etiquette:1.1875rem;--site-taille-prix-ligne:1.375rem;--site-taille-prix:3.75rem;--site-taille-numero:2.125rem;
   --site-taille-petit:1.1875rem;--marge:7.5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -96,6 +96,7 @@ a{color:inherit}
 .etiquette{font:600 var(--site-taille-etiquette)/1.12 var(--police-titres);color:var(--marque-corail-fonce)}
 .ligne{font:600 var(--site-taille-prix-ligne)/1.12 var(--police-titres)}
 .prix{font:700 var(--site-taille-prix)/1.12 var(--police-titres);color:var(--marque-corail-fonce)}
+.carte .detail{margin-top:.875rem;padding-top:.875rem;border-top:2px solid var(--fond-peche-clair);font-size:var(--site-taille-petit)}
 @media (min-width:56.25em){.deux .dedans{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}}
 
 /* Café de rencontre offert (Figma : variables site/accueil-cafe, site/cafe-titre, site/cafe-texte) */
