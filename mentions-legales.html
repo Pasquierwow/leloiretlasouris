@@ -56,7 +56,7 @@
     <h2>Vos données</h2>
     <p>Ce site ne vous demande aucune information, et ne dépose aucun cookie. Les polices sont hébergées avec le site.</p>
     <p>Pour savoir combien de personnes passent sur le site et d’où elles arrivent (Facebook, Google…), je compte les visites et les clics sur le numéro de téléphone avec Umami. Il ne dépose pas de cookie, ne garde pas votre adresse IP et ne vous suit pas sur d’autres sites. Les chiffres sont stockés en Europe et ne servent qu’à moi.</p>
-    <p><a class="lien" href="#" id="compter">Ne plus compter mes visites</a> <span id="compter-etat" role="status"></span></p>
+    <p><span id="compter-etat" role="status"></span> <a class="lien" href="#" id="compter">Ne plus compter mes visites</a></p>
 
     <h2>Les dessins et les textes</h2>
     <p>Le logo, le loir et les textes de ce site sont à moi. Merci de me demander avant de les réutiliser.</p>
@@ -77,15 +77,16 @@
   var lien = document.getElementById('compter'), etat = document.getElementById('compter-etat');
   if (!lien) return;
   function retire() { try { return localStorage.getItem('umami.disabled') === '1'; } catch (e) { return false; } }
+  // Tant que le réglage est actif, la phrase reste affichée, même après un rechargement.
   function maj(message) {
     lien.textContent = retire() ? 'Recompter mes visites' : 'Ne plus compter mes visites';
-    etat.textContent = message || '';
+    etat.textContent = message || (retire() ? 'Vos visites ne sont pas comptées sur cet appareil.' : '');
   }
   lien.addEventListener('click', function (e) {
     e.preventDefault();
     try {
       if (retire()) { localStorage.removeItem('umami.disabled'); maj('C’est noté, vos visites sont de nouveau comptées.'); }
-      else { localStorage.setItem('umami.disabled', '1'); maj('C’est noté, vos visites ne sont plus comptées sur cet appareil.'); }
+      else { localStorage.setItem('umami.disabled', '1'); maj(); }
     } catch (err) { maj('Votre navigateur bloque ce réglage.'); }
   });
   maj();
