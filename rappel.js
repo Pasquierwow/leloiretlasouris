@@ -99,7 +99,7 @@
     form.hidden = !!actuelle;
     if (!actuelle) {
       var proche = pour() !== 'Pour moi';
-      form.querySelector('.resume').textContent = probleme().join(', ');
+      form.querySelector('.resume').textContent = probleme().map(function (t, i) { return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; }).join(', ').replace(', ', ' : ');
       form.querySelector('.urgence').hidden = probleme().indexOf(J_AI_DONNE) < 0;
       form.querySelector('.nom-village').textContent = proche ? 'Le village de votre proche' : 'Votre village';
       form.querySelector('.aide-telephone').textContent = proche ? 'Le vôtre : on en parle d’abord ensemble.' : 'Seulement pour vous rappeler.';
