@@ -27,6 +27,7 @@
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="da642511-bf48-4341-bba2-fed695670d5a" data-domains="leloiretlasouris.fr" data-do-not-track="true"></script>
 <script defer src="appels.js"></script>
+<script defer src="rappel.js"></script>
 </head>
 <body>
 
@@ -47,7 +48,8 @@
     <p class="invite">Avant tout, je passe chez vous le temps d’un café, pour faire connaissance. C’est offert et sans engagement.</p>
     <div class="boutons">
       <a class="bouton principal" href="tel:+33633726326">Appeler le 06&nbsp;33&nbsp;72&nbsp;63&nbsp;26</a>
-      <a class="bouton secondaire" href="https://www.facebook.com/leloiretlasouris">Écrire sur Facebook</a>
+      <a class="bouton secondaire" href="#rappel" data-rappel hidden>Je préfère qu’on me rappelle</a>
+      <a class="bouton secondaire" href="https://www.facebook.com/leloiretlasouris" data-sans-rappel>Écrire sur Facebook</a>
     </div>
     <p>Si je ne réponds pas, laissez-moi un message&nbsp;: je vous rappelle.</p>
   </div>
@@ -117,6 +119,35 @@
     <p>Un peu plus loin, pour deux heures au moins&nbsp;: Mayet, Le&nbsp;Lude, Pontvallain, Château-la-Vallière, Marçon et les villages autour.</p>
     <p>Pour deux heures, cela fait 39&nbsp;€ au bout du compte, et environ 78&nbsp;€ à avancer le premier mois.</p>
     <p>Dites-moi votre village, je vous dis si je peux venir.</p>
+  </div>
+</section>
+<!-- data-formulaire : l’identifiant du formulaire chez Forminit. Vide, le bloc reste caché. -->
+<section class="bande rappel" id="rappel" data-formulaire="" hidden>
+  <div class="dedans">
+    <div class="pile">
+      <h2>Je vous rappelle&nbsp;?</h2>
+      <p>Trois questions, un clic à chaque fois, puis votre numéro. Je vous rappelle un soir de semaine, entre 18&nbsp;h et 20&nbsp;h, et on choisit un jour pour le café.</p>
+      <p class="invite">C’est moi, Lilian, qui vous rappelle. Votre numéro ne sera jamais vendu, ni utilisé pour de la publicité.</p>
+    </div>
+    <div class="carte">
+      <div class="question"></div>
+      <form novalidate hidden>
+        <p class="etiquette">Dernière étape</p>
+        <h3 tabindex="-1">Où puis-je vous rappeler&nbsp;?</h3>
+        <p class="resume"></p>
+        <label>Votre nom<input name="nom" autocomplete="name"></label>
+        <label>Votre numéro de téléphone<small class="aide-telephone">Seulement pour vous rappeler.</small><input name="telephone" type="tel" autocomplete="tel"></label>
+        <label><span class="nom-village">Votre village</span><small>Pour vous dire si je peux venir.</small><input name="village"></label>
+        <p class="erreur" role="alert" hidden></p>
+        <button class="bouton principal" type="submit">Rappelez-moi</button>
+        <p class="fin">Je m’en sers seulement pour vous répondre, et je l’efface au bout de six mois si on ne travaille pas ensemble. <a href="mentions-legales.html#donnees">Vos données et vos droits</a></p>
+      </form>
+      <div class="merci" hidden>
+        <h3 tabindex="-1">C’est noté, merci&nbsp;!</h3>
+        <p>Je vous rappelle un soir de semaine, entre 18&nbsp;h et 20&nbsp;h, depuis le <span class="numero">06&nbsp;33&nbsp;72&nbsp;63&nbsp;26</span>.</p>
+        <p>À bientôt, Lilian</p>
+      </div>
+    </div>
   </div>
 </section>
 </main>
