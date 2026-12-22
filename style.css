@@ -114,7 +114,7 @@ a{color:inherit}
 .plan{display:block;max-width:62.5rem}
 .plan img{width:100%;border-radius:1.75rem;background:var(--fond-lait)}
 
-/* Je vous rappelle ? */
+/* Je vous rappelle ? (Figma : « Site, bloc rappel », pièce « Site / Choix ») */
 [hidden]{display:none!important}
 .rappel{background:var(--marque-peche)}
 .rappel .dedans{display:grid;gap:1.5rem}
@@ -127,9 +127,9 @@ a{color:inherit}
 .choix img{width:2.25rem;flex:none}
 .rappel label{display:block;font-weight:700}
 .rappel small{display:block;font-weight:400;font-size:var(--site-taille-petit);color:var(--texte-secondaire)}
-.rappel input{display:block;width:100%;min-height:3.5rem;margin-top:.375rem;padding:.5rem 1rem;border:2px solid var(--marque-encre);border-radius:1rem;font:inherit;color:inherit;background:var(--fond-blanc)}
+.rappel input{display:block;width:100%;min-height:3.5rem;margin-top:.375rem;padding:.5rem 1rem;border:2px solid var(--marque-encre);border-radius:.75rem;font:inherit;color:inherit;background:var(--fond-blanc)}
 .rappel [aria-invalid]{border-color:var(--marque-corail-fonce)}
-.resume{background:var(--fond-peche-clair);border-radius:1rem;padding:.625rem 1rem}
+.resume{background:var(--fond-peche-clair);border-radius:.75rem;padding:.625rem 1rem}
 .erreur{color:var(--marque-corail-fonce);font-weight:700}
 .retour-etape{justify-self:start;min-height:var(--cible);padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .rappel .bouton{cursor:pointer}
