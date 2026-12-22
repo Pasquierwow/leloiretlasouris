@@ -113,10 +113,11 @@ a{color:inherit}
 .cafe>*+*{margin-top:.5rem}
 .passe{margin-top:1.25rem}
 
-/* Carte de la zone (Figma : « Site, carte de la zone (téléphone) », la même partout), les villages à côté sur ordinateur */
-.ou{display:grid;gap:1rem}
-.plan{width:100%;border-radius:1.75rem;background:var(--fond-lait)}
-@media (min-width:56.25em){.ou{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem 3rem;align-items:center}.ou h2{grid-column:1/-1}}
+/* Carte de la zone (Figma : « Site, carte de la zone », versions ordinateur et téléphone), les villages en dessous */
+.plan{display:block;max-width:62.5rem}
+.plan img{width:100%;border-radius:1.75rem;background:var(--fond-lait)}
+.villages{display:grid;gap:1rem}
+@media (min-width:56.25em){.villages{max-width:62.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1rem 3rem}.villages p:first-child{grid-row:span 2}}
 
 /* Expliquez-moi (Figma : « Site, bloc rappel », pièce « Site / Choix ») */
 [hidden]{display:none!important}
