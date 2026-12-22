@@ -1,4 +1,4 @@
-// Bloc « Je vous rappelle ? » : quelques questions, un clic à chaque fois, puis le nom, le téléphone et le village.
+// Bloc « Expliquez-moi » : quelques questions, un clic à chaque fois, puis le nom, le téléphone et le village.
 // Les demandes partent chez Forminit, qui les transmet par mail. Sans identifiant, le bloc reste caché.
 (function () {
   var bloc = document.getElementById('rappel');
