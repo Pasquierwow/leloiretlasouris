@@ -205,7 +205,7 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(); }); })
       .then(function () { compter('Rappel : demande envoyée'); reussi(); })
       .catch(function () { signaler('La demande n’est pas partie. Appelez-moi au 06 33 72 63 26, ou réessayez dans un instant.'); })
-      .then(function () { envoyer.disabled = false; envoyer.textContent = 'Rappelez-moi'; });
+      .then(function () { envoyer.disabled = false; envoyer.textContent = 'J’envoie ma demande'; });
   });
 
   bloc.hidden = false;
