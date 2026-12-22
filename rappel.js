@@ -1,4 +1,4 @@
-// Bloc « Je vous rappelle ? » : trois questions en un clic, puis le nom, le téléphone et le village.
+// Bloc « Je vous rappelle ? » : quelques questions, un clic à chaque fois, puis le nom, le téléphone et le village.
 // Les demandes partent chez Forminit, qui les transmet par mail. Sans identifiant, le bloc reste caché.
 (function () {
   var bloc = document.getElementById('rappel');
@@ -7,25 +7,69 @@
   var essai = bloc.hasAttribute('data-essai'); // version à essayer : rien n’est envoyé
   if (!identifiant && !essai) return;
 
-  var questions = {
-    sujet: {
-      titre: 'Qu’est-ce qui vous bloque ?',
-      choix: [
-        ['Téléphone ou tablette', 'ic_tablette'], ['Ordinateur', 'ic_ordinateur'],
-        ['Imprimante ou Wi-Fi', 'ic_imprimante'], ['Démarches en ligne', 'ic_papiers'], ['Autre chose']
-      ]
-    },
-    detail: {
-      'Téléphone ou tablette': ['Quel appareil ?', ['Un téléphone portable', 'Un téléphone fixe', 'Une tablette']],
-      'Ordinateur': ['Qu’est-ce qui se passe ?', ['Il est lent ou ne marche plus', 'J’en ai un nouveau à installer', 'Je voudrais mieux m’en servir']],
-      'Imprimante ou Wi-Fi': ['Qu’est-ce qui ne marche pas ?', ['L’imprimante', 'Le Wi-Fi ou internet', 'Les deux']],
-      'Démarches en ligne': ['Pour quelle démarche ?', ['Les impôts', 'La santé, la retraite ou la CAF', 'La carte grise', 'Une autre démarche']],
-      'Autre chose': ['De quoi s’agit-il ?', ['Un message qui me semble douteux', 'Appeler mes proches en vidéo', 'Un conseil avant d’acheter', 'Je vous expliquerai au téléphone']]
-    },
-    pour: { titre: 'C’est pour qui ?', choix: [['Pour moi'], ['Pour un parent ou un proche']] }
-  };
-  var ordre = ['sujet', 'detail', 'pour'];
-  var reponses = {}, etape = 0;
+  // Une question : { titre, choix }. Un choix : [texte] ou [texte, question suivante], et une image en plus à la première.
+  // Quand un choix n’a pas de suite, on passe à « C’est pour qui ? », puis aux coordonnées.
+  var NSP = ['Je ne sais pas trop'];
+  function q(titre, choix) { return { titre: titre, choix: choix }; }
+
+  var acces = q('Qu’est-ce qui coince ?', [['J’ai oublié mon mot de passe'], ['Je n’ai pas encore de compte'], ['Le code ne m’arrive pas'], NSP]);
+  var appels = q('Que se passe-t-il pour les appels ?', [['Je n’arrive pas à appeler'], ['On n’arrive pas à me joindre'], ['J’entends mal, ou on m’entend mal'], NSP]);
+  var lenteur = q('À quel moment est-il lent ?', [['Quand je l’allume'], ['Sur internet'], ['Tout le temps'], NSP]);
+  var panne = q('Que fait-il quand vous l’allumez ?', [['Rien du tout'], ['Il s’allume, puis reste bloqué'], ['Il affiche un message'], NSP]);
+  var internet = q('Sur quels appareils ?', [['Un seul appareil'], ['Tous mes appareils'], NSP]);
+
+  var portable = q('Qu’est-ce qui se passe ?', [
+    ['Des problèmes pour appeler', appels], ['Plus d’internet'], ['Des photos ou des contacts à transférer'],
+    ['Il est lent, ou il n’a plus de place'], ['Un nouveau téléphone à installer'], ['Je voudrais mieux m’en servir'], NSP]);
+  var fixe = q('Qu’est-ce qui se passe ?', [
+    ['Il n’y a plus de tonalité'], ['Des problèmes pour appeler', appels], ['Trop d’appels publicitaires'],
+    ['Un nouveau téléphone à installer'], NSP]);
+  var tablette = q('Qu’est-ce qui se passe ?', [
+    ['Plus d’internet'], ['Elle est lente ou ne marche plus'], ['Des photos à transférer'],
+    ['Une nouvelle tablette à installer'], ['Je voudrais mieux m’en servir'], NSP]);
+  var ordinateur = q('Qu’est-ce qui se passe ?', [
+    ['Il est lent', lenteur], ['Il ne marche plus', panne], ['Plus d’internet', internet],
+    ['Des photos ou des documents à transférer'], ['Un nouvel ordinateur à installer'], ['Je voudrais mieux m’en servir'], NSP]);
+  var imprimante = q('Qu’est-ce qui se passe ?', [
+    ['Elle ne s’allume plus'],
+    ['Je n’arrive plus à imprimer', q('Depuis quel appareil ?', [['L’ordinateur'], ['Le téléphone ou la tablette'], ['Aucun des deux ne marche'], NSP])],
+    ['Elle imprime mal'], ['Je n’arrive pas à scanner'], ['Une nouvelle imprimante à installer'], NSP]);
+  var wifi = q('Qu’est-ce qui se passe ?', [
+    ['Plus d’internet du tout', internet], ['Ça coupe, ou c’est lent'], ['Ça ne passe pas dans toute la maison'],
+    ['Je ne trouve plus le mot de passe'], ['Une nouvelle box à installer'], NSP]);
+  var lesDeux = q('Qu’est-ce qui se passe ?', [
+    ['Tout s’est arrêté en même temps'], ['L’imprimante ne trouve plus le Wi-Fi'], ['Un nouvel appareil à installer'], NSP]);
+
+  var impots = q('De quoi avez-vous besoin ?', [
+    ['Faire ma déclaration'], ['Entrer dans mon compte', acces], ['Payer en ligne'], ['Comprendre un courrier ou un message'], NSP]);
+  var sante = q('De quoi avez-vous besoin ?', [
+    ['Remplir un dossier'], ['Entrer dans mon compte', acces], ['Suivre un paiement'], ['Prendre un rendez-vous'],
+    ['Comprendre un courrier ou un message'], NSP]);
+  var carteGrise = q('C’est pour quoi ?', [
+    ['Un véhicule que j’achète'], ['Un véhicule que je vends'], ['Un changement d’adresse'], ['Un dossier déjà commencé, qui bloque'], NSP]);
+  var autreDemarche = q('De quoi avez-vous besoin ?', [
+    ['Prendre un rendez-vous'], ['Remplir un dossier'], ['Entrer dans mon compte', acces], ['Comprendre un courrier ou un message'], NSP]);
+
+  var J_AI_DONNE = 'J’ai donné des informations ou payé';
+  var douteux = q('Comment l’avez-vous reçu ?', ['Par mail', 'Par SMS', 'Par téléphone', 'Sur Facebook ou WhatsApp'].map(function (t) {
+    return [t, q('Et ensuite ?', [['Je n’ai rien fait'], ['J’ai cliqué ou répondu'], [J_AI_DONNE], NSP])];
+  }));
+
+  var debut = q('Qu’est-ce qui vous bloque ?', [
+    ['Téléphone ou tablette', q('Quel appareil ?', [['Un téléphone portable', portable], ['Un téléphone fixe', fixe], ['Une tablette', tablette]]), 'ic_tablette'],
+    ['Ordinateur', q('Quel ordinateur ?', [['Un ordinateur fixe', ordinateur], ['Un ordinateur portable', ordinateur]]), 'ic_ordinateur'],
+    ['Imprimante ou Wi-Fi', q('Qu’est-ce qui pose souci ?', [['L’imprimante', imprimante], ['Le Wi-Fi ou internet', wifi], ['Les deux', lesDeux]]), 'ic_imprimante'],
+    ['Démarches en ligne', q('Pour quelle démarche ?', [['Les impôts', impots], ['La santé, la retraite ou la CAF', sante], ['La carte grise', carteGrise], ['Une autre démarche', autreDemarche]]), 'ic_papiers'],
+    ['Autre chose', q('De quoi s’agit-il ?', [
+      ['Un message qui me semble douteux', douteux],
+      ['Appeler mes proches en vidéo', q('Avec quel appareil ?', [['Un téléphone'], ['Une tablette'], ['Un ordinateur'], NSP])],
+      ['Un conseil avant d’acheter', q('Pour acheter quoi ?', [['Un téléphone'], ['Une tablette'], ['Un ordinateur'], ['Une imprimante'], NSP])],
+      ['Je vous expliquerai au téléphone']])]
+  ]);
+  var pourQui = q('C’est pour qui ?', [['Pour moi'], ['Pour un parent ou un proche']]);
+
+  // Le chemin suivi : une question et la réponse choisie, dans l’ordre.
+  var chemin = [], actuelle = debut;
 
   var question = bloc.querySelector('.question'), form = bloc.querySelector('form'), merci = bloc.querySelector('.merci');
   var erreur = form.querySelector('.erreur'), envoyer = form.querySelector('[type=submit]');
@@ -43,46 +87,46 @@
   function boutonRetour() {
     var b = element('button', 'retour-etape', 'Revenir à la question d’avant');
     b.type = 'button';
-    b.addEventListener('click', function () { etape--; afficher(true); });
+    b.addEventListener('click', function () { actuelle = chemin.pop().question; afficher(true); });
     return b;
   }
+  function pour() { return chemin[chemin.length - 1].reponse; }
+  function probleme() { return chemin.slice(0, -1).map(function (c) { return c.reponse; }); }
   // deplacer : met le curseur sur le nouveau titre, pour les lecteurs d’écran et le clavier.
   function afficher(deplacer) {
-    var fini = etape === ordre.length, titre;
-    question.hidden = fini;
-    form.hidden = !fini;
-    if (fini) {
-      var proche = reponses.pour !== 'Pour moi';
-      form.querySelector('.resume').textContent = reponses.sujet + ' : ' + reponses.detail.charAt(0).toLowerCase() + reponses.detail.slice(1);
+    var titre;
+    question.hidden = !actuelle;
+    form.hidden = !!actuelle;
+    if (!actuelle) {
+      var proche = pour() !== 'Pour moi';
+      form.querySelector('.resume').textContent = probleme().join(', ');
+      form.querySelector('.urgence').hidden = probleme().indexOf(J_AI_DONNE) < 0;
       form.querySelector('.nom-village').textContent = proche ? 'Le village de votre proche' : 'Votre village';
       form.querySelector('.aide-telephone').textContent = proche ? 'Le vôtre : on en parle d’abord ensemble.' : 'Seulement pour vous rappeler.';
       titre = form.querySelector('h3');
     } else {
-      var cle = ordre[etape];
-      var q = cle === 'detail'
-        ? { titre: questions.detail[reponses.sujet][0], choix: questions.detail[reponses.sujet][1].map(function (t) { return [t]; }) }
-        : questions[cle];
       question.textContent = '';
-      question.appendChild(element('p', 'etiquette', 'Question ' + (etape + 1) + ' sur ' + ordre.length));
-      titre = element('h3', '', q.titre);
+      question.appendChild(element('p', 'etiquette', 'Question ' + (chemin.length + 1)));
+      titre = element('h3', '', actuelle.titre);
       titre.tabIndex = -1;
       question.appendChild(titre);
       var liste = element('div', 'choix');
-      q.choix.forEach(function (c) {
+      actuelle.choix.forEach(function (c) {
         var b = element('button', 'bouton secondaire');
         b.type = 'button';
-        if (c[1]) { var i = element('img'); i.src = 'img/' + c[1] + '.svg'; i.alt = ''; b.appendChild(i); }
+        if (c[2]) { var i = element('img'); i.src = 'img/' + c[2] + '.svg'; i.alt = ''; b.appendChild(i); }
         b.appendChild(document.createTextNode(c[0]));
         b.addEventListener('click', function () {
-          reponses[cle] = c[0];
-          etape++;
-          compter('Rappel : question', { question: etape });
+          var derniere = actuelle === pourQui;
+          chemin.push({ question: actuelle, reponse: c[0] });
+          actuelle = derniere ? null : c[1] || pourQui;
+          compter('Rappel : question', { question: derniere ? 'pour qui' : String(chemin.length) });
           afficher(true);
         });
         liste.appendChild(b);
       });
       question.appendChild(liste);
-      if (etape) question.appendChild(boutonRetour());
+      if (chemin.length) question.appendChild(boutonRetour());
     }
     if (deplacer) titre.focus({ preventScroll: true });
     if (deplacer && bloc.querySelector('.carte').getBoundingClientRect().top < 90) bloc.querySelector('.carte').scrollIntoView();
@@ -116,7 +160,8 @@
     envoi.append('fi-text-nom', champs.nom.value.trim());
     envoi.append('fi-text-telephone', champs.telephone.value.trim());
     envoi.append('fi-text-village', champs.village.value.trim());
-    ordre.forEach(function (c) { envoi.append('fi-text-' + c, reponses[c]); });
+    envoi.append('fi-text-probleme', probleme().join(' > '));
+    envoi.append('fi-text-pour', pour());
     envoyer.disabled = true;
     envoyer.textContent = 'Envoi en cours…';
     fetch('https://forminit.com/f/' + identifiant, { method: 'POST', body: envoi, headers: { Accept: 'application/json' } })
