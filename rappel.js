@@ -6,6 +6,8 @@
   var identifiant = bloc.dataset.formulaire;
   var essai = bloc.hasAttribute('data-essai'); // version à essayer : rien n’est envoyé
   if (!identifiant && !essai) return;
+  // data-attente : bloc visible seulement à l’adresse ?essai=rappel, le temps de vérifier un vrai envoi.
+  if (bloc.hasAttribute('data-attente') && location.search !== '?essai=rappel') return;
 
   // Une question : { titre, choix }. Un choix : [texte] ou [texte, question suivante], et une image en plus à la première.
   // Quand un choix n’a pas de suite, on passe à « C’est pour qui ? », puis aux coordonnées.
