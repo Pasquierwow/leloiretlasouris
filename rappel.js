@@ -64,7 +64,7 @@
       ['Un message qui me semble douteux', douteux],
       ['Appeler mes proches en vidéo', q('Avec quel appareil ?', [['Un téléphone'], ['Une tablette'], ['Un ordinateur'], NSP])],
       ['Un conseil avant d’acheter', q('Pour acheter quoi ?', [['Un téléphone'], ['Une tablette'], ['Un ordinateur'], ['Une imprimante'], NSP])],
-      ['Je vous expliquerai au téléphone']])]
+      ['Je vous expliquerai au téléphone']]), 'ic_autre']
   ]);
   var pourQui = q('C’est pour qui ?', [['Pour moi'], ['Pour un parent ou un proche']]);
 
@@ -99,7 +99,9 @@
     form.hidden = !!actuelle;
     if (!actuelle) {
       var proche = pour() !== 'Pour moi';
-      form.querySelector('.resume').textContent = probleme().map(function (t, i) { return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; }).join(', ').replace(', ', ' : ');
+      var lignes = form.querySelector('.resume ul');
+      lignes.textContent = '';
+      probleme().forEach(function (t) { lignes.appendChild(element('li', '', t)); });
       form.querySelector('.urgence').hidden = probleme().indexOf(J_AI_DONNE) < 0;
       form.querySelector('.nom-village').textContent = proche ? 'Le village de votre proche' : 'Votre village';
       form.querySelector('.aide-telephone').textContent = proche ? 'Le vôtre : on en parle d’abord ensemble.' : 'Seulement pour vous rappeler.';
