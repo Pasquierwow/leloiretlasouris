@@ -132,6 +132,16 @@
     if (deplacer && bloc.querySelector('.carte').getBoundingClientRect().top < 90) bloc.querySelector('.carte').scrollIntoView();
   }
 
+  // Espaces, points, tirets, +33 : tout est accepté. Un numéro français a 10 chiffres, ni plus ni moins.
+  function numeroValable(texte) {
+    var chiffres = texte.replace(/\D/g, '');
+    var international = /^\s*(\+|00)/.test(texte);
+    if (international) chiffres = chiffres.replace(/^00/, '');
+    if (international && !/^33/.test(chiffres)) return chiffres.length >= 8 && chiffres.length <= 15;
+    if (international) chiffres = '0' + chiffres.slice(2).replace(/^0/, '');
+    return /^0[1-9]\d{8}$/.test(chiffres);
+  }
+
   function signaler(message, champ) {
     erreur.textContent = message;
     erreur.hidden = false;
@@ -151,8 +161,7 @@
     var champs = form.elements;
     ['nom', 'telephone', 'village'].forEach(function (n) { champs[n].removeAttribute('aria-invalid'); });
     if (!champs.nom.value.trim()) return signaler('Il manque votre nom.', champs.nom);
-    // Espaces, points, tirets, +33 : tout est accepté, on compte seulement les chiffres.
-    if (champs.telephone.value.replace(/\D/g, '').length < 10) return signaler('Le numéro semble incomplet. Il faut 10 chiffres, par exemple 06 12 34 56 78.', champs.telephone);
+    if (!numeroValable(champs.telephone.value)) return signaler('Vérifiez le numéro, s’il vous plaît. Il faut 10 chiffres, par exemple 06 12 34 56 78.', champs.telephone);
     if (!champs.village.value.trim()) return signaler('Il manque le village.', champs.village);
     if (essai) return reussi();
 
