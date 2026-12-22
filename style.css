@@ -31,7 +31,7 @@
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:6rem}
-body{margin:0;background:var(--fond-blanc);color:var(--marque-encre);font:400 var(--site-taille-texte)/1.4 var(--police-texte);overflow-x:clip}
+body{margin:0;background:var(--fond-blanc);color:var(--marque-encre);font:400 var(--site-taille-texte)/1.4 var(--police-texte);overflow-x:clip;overflow-wrap:break-word}
 h1,h2{font-family:var(--police-titres);font-weight:700;line-height:1.12;margin:0}
 h1{font-size:var(--site-taille-titre-1)}
 h2{font-size:var(--site-taille-titre-2)}
@@ -103,6 +103,8 @@ a{color:inherit}
 .detail{margin:0;padding:1rem 1.375rem 1.25rem;background:var(--fond-peche-clair);font-size:var(--site-taille-petit)}
 .detail p{max-width:none}
 .detail>*+*{margin-top:.625rem}
+/* L’adresse reste d’un seul tenant, sauf si le texte est très agrandi */
+.domaine{display:inline-block;max-width:100%;text-decoration:underline;overflow-wrap:anywhere}
 @media (min-width:56.25em){.carte{padding:1.5rem 1.75rem}.carte-prix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}.haut,.detail{padding:1.5rem 1.75rem}
   .detail{margin:0;align-content:center}}
 @media (min-width:56.25em){.deux .dedans{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}}
@@ -149,11 +151,18 @@ a{color:inherit}
   .rappel .pile{position:sticky;top:8rem}
   .rappel .loir{display:block;width:12rem;margin-top:2rem}}
 
+/* Texte très agrandi sur un téléphone : on gagne de la place pour que rien ne sorte de l’écran */
+@media (max-width:18em){:root{--marge:.75rem}
+  .services li{flex-direction:column}
+  .carte,.haut,.carte .detail,.detail{padding-inline:.75rem}.carte-prix{padding-inline:0}
+  .choix .bouton{padding-inline:.75rem}.choix img{display:none}}
+
 /* Pied de page : composant Site / Pied de page */
 .pied{background:var(--marque-encre);color:var(--mascotte-creme);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:2.5rem var(--marge)}
 .pied :focus-visible{outline-color:var(--marque-peche)}
 .pied .logo{width:min(15rem,70vw)}
-.pied .num{font:700 var(--site-taille-numero)/1.1 var(--police-titres);text-decoration:none}
+.pied>*{max-width:100%}
+.pied .num{font:700 min(var(--site-taille-numero),9.5vw)/1.1 var(--police-titres);text-decoration:none}
 .pied .petit{font-size:var(--site-taille-petit)}
 @media (max-width:56.24em){.pied{flex-direction:column;align-items:flex-start}}
 
