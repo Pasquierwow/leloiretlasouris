@@ -114,11 +114,10 @@ a{color:inherit}
   .detail{margin:0;align-content:center}}
 @media (min-width:56.25em){.deux .dedans{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}}
 
-/* Café de rencontre (Figma : variables site/accueil-cafe, site/cafe-titre, site/cafe-texte, site/mots-de-passe) */
+/* Café de rencontre (Figma : variables site/accueil-cafe, site/cafe-titre, site/cafe-texte) */
 .invite{font-weight:700}
 .cafe{background:var(--fond-peche-clair);border-radius:1.75rem;padding:1.25rem 1.375rem;margin-top:1.25rem}
 .cafe>*+*{margin-top:.5rem}
-.passe{margin-top:1.25rem}
 
 /* Carte de la zone (Figma : « Site, carte de la zone », versions ordinateur et téléphone), les villages en dessous */
 .plan{display:block;max-width:62.5rem}
